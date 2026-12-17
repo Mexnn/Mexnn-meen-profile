@@ -128,7 +128,7 @@ function App() {
       repo: "my-admin",
     },
   ];
-  const p = projects[active];
+  const p = projects[active] ?? projects[0];
   const nav = {
     projects: t("Work", "ผลงาน"),
     design: t("Design", "งานออกแบบ"),
@@ -497,6 +497,7 @@ function App() {
       </main>
       <dialog
         ref={modal}
+        onClose={() => select(-1)}
         className={active === 0 ? "caseStudy" : ""}
         aria-labelledby="title"
         onClick={(e) => {
@@ -513,19 +514,13 @@ function App() {
           </button>
           <small>{p.tag}</small>
           <h3 id="title">{p.title}</h3>
+          {active === 0 && <Inspection th={th} demo={p.demo} />}
           <p>{p.body}</p>
           {active === 0 && (
             <>
               <p className="mt-4 text-sm">
                 React · TypeScript · Recharts · Express · PostgreSQL · Prisma
               </p>
-              <p className="my-4">
-                {t(
-                  "Choose a serial number to check its reading, then switch views to see how an outlier appears in the inspection summary. All data below is simulated.",
-                  "เลือกหมายเลขชิ้นงานเพื่อดูค่าที่วัดได้ แล้วสลับมุมมองเพื่อดูว่าชิ้นที่เกินเกณฑ์ปรากฏในผลสรุปอย่างไร ตัวเลขทั้งหมดเป็นข้อมูลจำลอง",
-                )}
-              </p>
-              <Inspection th={th} />
               <p className="mt-4">
                 {t(
                   "I also implemented role-based access, scheduled inspection data sync and a log for reviewing sync history.",
@@ -547,9 +542,9 @@ function App() {
             </>
           )}
           <div className="actions">
-            {p.demo && (
+            {p.demo && active !== 0 && (
               <a target="_blank" rel="noopener noreferrer" href={p.demo}>
-                {active === 0 ? t("Live demo", "ลองเดโม") : t("Play", "เล่นเกม")}{" "}
+                {t("Play", "เล่นเกม")}{" "}
                 <ArrowUpRight className="inline-block" size={18} />
               </a>
             )}

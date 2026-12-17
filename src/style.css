@@ -92,7 +92,7 @@ nav {
   padding-left: 20px;
   margin-left: 6px;
 }
-button[aria-pressed="false"] {
+header button[aria-pressed="false"] {
   opacity: 0.58;
 }
 .hero {
@@ -590,7 +590,7 @@ button.card.item1 {
   text-wrap: balance;
 }
 html {
-  scrollbar-gutter: stable;
+  scrollbar-width: none;
 }
 html.locked,
 html.locked body {
@@ -603,7 +603,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog.caseStudy {
-  width: min(94%, 860px);
+  width: min(94%, 1120px);
 }
 dialog article {
   padding: clamp(16px, 4vw, 32px);
@@ -795,4 +795,24 @@ html {
     gap: 1em;
     margin: 0.6em 0;
   }
+}
+
+body,
+dialog,
+.frame,
+.cncFrame,
+nav {
+  scrollbar-width: none;
+}
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+dialog.caseStudy p {
+  max-width: 85ch;
+}
+dialog.caseStudy h3 {
+  max-width: none;
+  font-size: clamp(23px, 3vw, 34px);
 }
