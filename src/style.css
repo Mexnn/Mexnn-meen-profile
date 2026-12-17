@@ -685,3 +685,114 @@ dialog[open] {
 html {
   overflow-anchor: none;
 }
+.toolset,
+.profile,
+.education {
+  display: grid;
+  gap: 1.5em;
+}
+.toolset {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.3em 3em;
+}
+.toolset div {
+  border-top: 1px solid var(--line);
+  padding-top: 1em;
+}
+.toolset dt {
+  font-weight: 700;
+}
+.toolset dd {
+  font-size: 0.91em;
+  color: var(--dim);
+  margin-top: 0.35em;
+}
+.profile {
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+}
+.profile h3 {
+  font-size: clamp(32px, 4vw, 64px);
+  margin: 0.4em 0;
+}
+.profile ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.1em;
+  margin-top: 1.35em;
+  font-size: 0.86em;
+}
+.profile li:before {
+  content: "•";
+  margin-right: 0.45em;
+  color: var(--accent);
+}
+.experience > div > div {
+  border-top: 1px solid var(--line);
+  padding-top: 1em;
+}
+.education {
+  grid-template-columns: 1.2fr auto 1fr;
+  align-items: center;
+  padding: 1.6em 0;
+  border-block: 1px solid var(--line);
+}
+.education h4 {
+  font-size: 1.38em;
+  font-weight: 700;
+  margin: 0.25em 0;
+}
+.education p {
+  font-size: 0.95em;
+}
+.grade {
+  text-align: center;
+  padding: 0 3vw;
+  border-inline: 1px solid var(--line);
+}
+.grade strong {
+  display: block;
+  font-size: 2.8em;
+  line-height: 1.25;
+  letter-spacing: -0.05em;
+}
+@media (max-width: 850px) {
+  .profile,
+  .toolset {
+    grid-template-columns: 1fr;
+  }
+  .keys {
+    max-width: 480px;
+    margin: auto;
+  }
+  .education {
+    grid-template-columns: 1fr auto;
+    gap: 1em;
+  }
+  .education > div:last-child {
+    grid-column: 1/-1;
+    padding-top: 1em;
+    border-top: 1px solid var(--line);
+  }
+  .grade {
+    border: none;
+    padding: 0;
+  }
+  .grade strong {
+    font-size: 2em;
+  }
+  .education h4 {
+    font-size: 1.15em;
+  }
+}
+@media (max-width: 400px) {
+  .education {
+    display: block;
+  }
+  .grade {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin: 0.6em 0;
+  }
+}

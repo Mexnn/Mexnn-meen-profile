@@ -134,7 +134,7 @@ function App() {
     design: t("Design", "งานออกแบบ"),
     skills: t("Skills", "ทักษะ"),
     about: t("About", "เกี่ยวกับ"),
-    competitions: t("Awards", "รางวัล"),
+    competitions: t("Education", "การศึกษา"),
     contact: t("Contact", "ติดต่อ"),
   };
   const heading = (n: number, s: string) => (
@@ -283,24 +283,57 @@ function App() {
               </div>
             ))}
           </div>
-          <p className="text-center">
-            HTML · CSS · Node.js · Express · PostgreSQL · Prisma · Vitest ·
-            Python · PHP · SQL
-            <br />
-            Windows · Join Domain · Excel · Word · PowerPoint · Canva
-          </p>
+          <dl className="toolset">
+            {[
+              [
+                t("Web development", "พัฒนาเว็บ"),
+                "TypeScript · JavaScript · React · HTML · CSS · Tailwind CSS",
+              ],
+              [
+                t("Server & data", "เซิร์ฟเวอร์และฐานข้อมูล"),
+                "Node.js · Express · PostgreSQL · Prisma · SQL · PHP",
+              ],
+              [
+                t("Testing & automation", "ทดสอบและพัฒนาเครื่องมือ"),
+                "Vitest · Python · Git · GitHub",
+              ],
+              [
+                t("IT support & design", "งานไอทีและออกแบบ"),
+                "Windows · Join Domain · Word · Excel · PowerPoint · Canva",
+              ],
+            ].map(([label, items]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{items}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
         <section id="about">
-          {heading(4, t("About me", "เกี่ยวกับผม"))}
-          <div className="grid md:grid-cols-2 items-center gap-5">
+          {heading(4, t("About & experience", "เกี่ยวกับผมและประสบการณ์"))}
+          <div className="profile">
             <div>
-              <h3>{t("Developer & IT enthusiast.", "ศลิษฏ์นันท์ ศิริยงค์")}</h3>
+              <small>
+                {t("Rayong, Thailand", "ระยอง ประเทศไทย")}　/　IT Support & Web
+                Development
+              </small>
+              <h3>{t("Slithnunt Siriyong", "ศลิษฏ์นันท์ ศิริยงค์")}</h3>
               <p>
                 {t(
-                  "I’m Slithnunt Siriyong, or Meen. I started coding because I wanted to know how websites worked. I also build PCs, install operating systems and troubleshoot hardware and software.",
-                  "ผมชื่อศลิษฏ์นันท์ ศิริยงค์ เรียกว่ามีนก็ได้ครับ ผมเริ่มเขียนโค้ดเพราะอยากรู้ว่าเว็บไซต์ทำงานอย่างไร นอกจากพัฒนาเว็บแล้ว ผมยังประกอบคอม ติดตั้งระบบปฏิบัติการ และแก้ปัญหาฮาร์ดแวร์และซอฟต์แวร์ด้วยครับ",
+                  "I’m Meen, a second-year vocational student studying digital business technology. During my IT internship, I worked with both the people who use the software and the systems behind it, from setting up laptops to building an inspection dashboard.",
+                  "ผมมีน นักศึกษา ปวส. ปี 2 สาขาเทคโนโลยีธุรกิจดิจิทัล ระหว่างฝึกงานผมได้ทำงานทั้งกับผู้ใช้งานและระบบเบื้องหลัง ตั้งแต่เตรียมเครื่องให้พนักงาน ไปจนถึงพัฒนาเว็บให้ทีมตรวจสอบคุณภาพดูแนวโน้มของชิ้นงาน CNC",
                 )}
               </p>
+              <ul>
+                {[
+                  t("Quick learner", "เรียนรู้เร็ว"),
+                  t("Punctual", "ตรงต่อเวลา"),
+                  t("Troubleshooting", "แก้ปัญหาเฉพาะหน้า"),
+                  t("Teamwork", "ทำงานเป็นทีม"),
+                ].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
             <img
               loading="lazy"
@@ -353,18 +386,38 @@ function App() {
         </section>
         <section id="competitions">
           {heading(5, t("Education & awards", "การศึกษาและรางวัล"))}
-          <p>
+          <div className="education">
+            <div>
+              <small>
+                {t(
+                  "Higher Vocational Certificate · Dual program",
+                  "ปวส. · ระบบทวิภาคี",
+                )}
+              </small>
+              <h4>{t("Digital Business Technology", "เทคโนโลยีธุรกิจดิจิทัล")}</h4>
+              <p>{t("IRPC Technological College", "วิทยาลัยเทคโนโลยีไออาร์พีซี")}</p>
+            </div>
+            <div className="grade">
+              <small>{t("Cumulative GPA", "เกรดเฉลี่ยสะสม")}</small>
+              <strong>3.89</strong>
+            </div>
+            <div>
+              <small>{t("Vocational Certificate", "ปวช.")}</small>
+              <h4>{t("Electrical Power", "ไฟฟ้ากำลัง")}</h4>
+              <p>
+                {t(
+                  "Taksin Rayong Vocational College",
+                  "วิทยาลัยอาชีวศึกษาตากสินระยอง",
+                )}
+              </p>
+            </div>
+          </div>
+          <h4 className="mt-8 text-xl font-semibold">
             {t(
-              "Higher Vocational Certificate · Digital Business Technology (dual program) · IRPC Technological College",
-              "ปวส. เทคโนโลยีธุรกิจดิจิทัล (ทวิภาคี) · วิทยาลัยเทคโนโลยีไออาร์พีซี",
+              "Digital Business Innovation · Team awards",
+              "รางวัลประเภททีม · นวัตกรรมเทคโนโลยีธุรกิจดิจิทัล",
             )}
-          </p>
-          <p className="mt-3">
-            {t(
-              "Vocational Certificate · Electrical Power · Taksin Rayong Vocational College",
-              "ปวช. ไฟฟ้ากำลัง · วิทยาลัยอาชีวศึกษาตากสินระยอง",
-            )}
-          </p>
+          </h4>
           <div className="grid sm:grid-cols-2 gap-5 mt-6">
             {["Mexn", "Meen"].map((name, i) => (
               <a
@@ -389,12 +442,12 @@ function App() {
                         "1st place · Rayong",
                         "ชนะเลิศเหรียญทอง · จังหวัดระยอง",
                       )}{" "}
-                  ↗
+                  <ArrowUpRight className="inline-block" size={18} />
                 </strong>
                 <p>
                   {t(
-                    "Digital Business Innovation · Team competition 2025",
-                    "การพัฒนานวัตกรรมเทคโนโลยีธุรกิจดิจิทัล · ประเภททีม ปีการศึกษา 2568",
+                    "Academic year 2025 · View event",
+                    "ปีการศึกษา 2568 · ดูกิจกรรม",
                   )}
                 </p>
               </a>
@@ -406,6 +459,12 @@ function App() {
           <h3>
             <em>{t("Let’s connect.", "มาคุยกันครับ")}</em>
           </h3>
+          <p>
+            {t(
+              "Available for work after graduation.",
+              "พร้อมเริ่มงานหลังจบการศึกษา",
+            )}
+          </p>
           <div className="actions">
             <a target="_blank" rel="noopener noreferrer" href={git}>
               GitHub <ArrowUpRight />
@@ -417,14 +476,14 @@ function App() {
               rel="noopener noreferrer"
               href="https://www.facebook.com/profile.php?id=61580646897416"
             >
-              Facebook ↗
+              Facebook <ArrowUpRight className="inline-block" size={18} />
             </a>
             <a
               target="_blank"
               rel="noopener noreferrer"
               href="https://www.instagram.com/slithnunt/"
             >
-              Instagram ↗
+              Instagram <ArrowUpRight className="inline-block" size={18} />
             </a>
           </div>
         </section>
@@ -491,7 +550,7 @@ function App() {
             {p.demo && (
               <a target="_blank" rel="noopener noreferrer" href={p.demo}>
                 {active === 0 ? t("Live demo", "ลองเดโม") : t("Play", "เล่นเกม")}{" "}
-                ↗
+                <ArrowUpRight className="inline-block" size={18} />
               </a>
             )}
             {p.repo && (
@@ -500,7 +559,7 @@ function App() {
                 rel="noopener noreferrer"
                 href={git + "/" + p.repo}
               >
-                GitHub ↗
+                GitHub <ArrowUpRight className="inline-block" size={18} />
               </a>
             )}
             {p.video && (
@@ -509,7 +568,8 @@ function App() {
                 rel="noopener noreferrer"
                 href={fb + "v/" + p.video + "/"}
               >
-                {t("Video", "วิดีโอ")} ↗
+                {t("Video", "วิดีโอ")}{" "}
+                <ArrowUpRight className="inline-block" size={18} />
               </a>
             )}
           </div>
