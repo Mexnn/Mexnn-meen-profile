@@ -1,3 +1,4 @@
+import { openOverlay } from "./overlay";
 import { useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -49,10 +50,9 @@ export function Design({ t }: { t: (en: string, th: string) => string }) {
           <button
             key={n}
             aria-haspopup="dialog"
-            onClick={() => {
-              move(n);
-              viewer.current?.showModal();
-            }}
+            onClick={(e) =>
+              openOverlay(viewer.current, e.currentTarget, () => move(n))
+            }
           >
             <img loading="lazy" src={src(n)} alt={labels[n]} />
             <strong>

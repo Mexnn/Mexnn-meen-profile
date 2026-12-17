@@ -1,3 +1,6 @@
+import { Inspection } from "./Inspection";
+import { openOverlay } from "./overlay";
+import "./inspect.css";
 import { Design } from "./Design";
 import { useState, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -9,7 +12,6 @@ import {
   ArrowUpRight,
   ArrowDown,
   ArrowUp,
-  Download,
   FolderTree,
   BookOpen,
   Gamepad2,
@@ -37,7 +39,7 @@ const Brand = () => (
   </a>
 );
 function App() {
-  const [th, setTh] = useState(false),
+  const [th, setTh] = useState(true),
     [light, setLight] = useState(false),
     [open, setOpen] = useState(false),
     [active, select] = useState(0);
@@ -140,42 +142,6 @@ function App() {
       <span>0{n} /</span> {s}
     </h2>
   );
-  const chart = (
-    <div className="chart">
-      <b>{t("SAMPLE DATA", "ข้อมูลจำลอง")}</b>
-      <div className="grid grid-cols-4 gap-1.5 mt-3">
-        {[
-          t("Inspected", "ตรวจแล้ว"),
-          t("Pass rate", "ผ่าน"),
-          t("Failed", "ไม่ผ่าน"),
-          t("Cycle time", "ต่อรอบ"),
-        ].map((label, i) => (
-          <div key={label}>
-            {label}
-            <strong>{["2,840", "99.2%", "23", "38.6 s"][i]}</strong>
-          </div>
-        ))}
-      </div>
-      <svg viewBox="0 0 700 95" aria-hidden="true">
-        <defs>
-          <linearGradient id="fill" x2="0" y2="1">
-            <stop stopColor="#a891ff" stopOpacity=".6" />
-            <stop offset="1" stopColor="#a891ff" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          fill="url(#fill)"
-          d="M0 80 34 68 70 75 112 48 153 60 190 50 225 63 262 54 302 32 345 48 395 21 432 41 486 50 530 30 570 41 620 19 650 23 680 9 700 16V95H0Z"
-        />
-        <polyline
-          fill="none"
-          stroke="#bca5ff"
-          strokeWidth="2"
-          points="0,80 34,68 70,75 112,48 153,60 190,50 225,63 262,54 302,32 345,48 395,21 432,41 486,50 530,30 570,41 620,19 650,23 680,9 700,16"
-        />
-      </svg>
-    </div>
-  );
   return (
     <div className={light ? "light" : ""} id="home">
       <header
@@ -193,12 +159,12 @@ function App() {
             ))}
           </nav>
           <div className="flex gap-3 items-center">
-            <button aria-pressed={!th} onClick={() => setTh(false)}>
-              EN
-            </button>
-            <span className="opacity-50">/</span>
             <button aria-pressed={th} onClick={() => setTh(true)}>
               TH
+            </button>
+            <span className="opacity-50">/</span>{" "}
+            <button aria-pressed={!th} onClick={() => setTh(false)}>
+              EN
             </button>
             <button
               className="theme"
@@ -221,16 +187,18 @@ function App() {
       <main className="wrap" onClick={() => setOpen(false)}>
         <div className="hero">
           <div className="relative z-10">
-            <div className="eyebrow">DEVELOPER & IT ENTHUSIAST</div>
+            <div className="eyebrow">
+              {t("WEB DEVELOPMENT & IT SUPPORT", "พัฒนาเว็บไซต์และสนับสนุนงานไอที")}
+            </div>
             <h1>
               {t("Hi, I’m Meen.", "สวัสดีครับ ผมมีน")}
               <br />
-              <em>Beyond the code.</em>
+              <em>{t("Beyond the code.", "จากโค้ดสู่หน้างาน")}</em>
             </h1>
             <p>
               {t(
-                "I build software for real-world problems, from inspection dashboards to everyday IT tools.",
-                "ผมพัฒนาซอฟต์แวร์เพื่อแก้ปัญหาที่เจอจริง ตั้งแต่แดชบอร์ดตรวจชิ้นงานไปจนถึงเครื่องมือไอทีที่ใช้ทุกวัน",
+                "During my internship at KOBELCO, I built a CNC inspection dashboard, contributed to an RFID system and designed guides for operators.",
+                "ผมพัฒนาเว็บวิเคราะห์ผลตรวจ CNC ร่วมพัฒนาระบบ RFID และออกแบบคู่มือให้ทีมหน้างานระหว่างฝึกงานที่ KOBELCO",
               )}
             </p>
             <div className="actions">
@@ -253,7 +221,12 @@ function App() {
         <section id="projects">
           <div className="flex justify-between items-center">
             {heading(1, t("Selected work", "ผลงานเด่น"))}
-            <a className="flex items-center" href={git + "?tab=repositories"}>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center"
+              href={git + "?tab=repositories"}
+            >
               GitHub <ArrowUpRight />
             </a>
           </div>
@@ -261,10 +234,9 @@ function App() {
             {projects.map(({ title, tag, icon: Icon }, i) => (
               <button
                 aria-haspopup="dialog"
-                onClick={() => {
-                  select(i);
-                  modal.current?.showModal();
-                }}
+                onClick={(e) =>
+                  openOverlay(modal.current, e.currentTarget, () => select(i))
+                }
                 key={title}
                 className={"card item" + i}
               >
@@ -274,7 +246,7 @@ function App() {
                   <ArrowUpRight />
                 </span>
                 {i === 0 ? (
-                  chart
+                  <Inspection th={th} preview />
                 ) : i === 1 ? (
                   <img src="./assets/v2/wave.webp" alt="" />
                 ) : (
@@ -312,18 +284,21 @@ function App() {
             ))}
           </div>
           <p className="text-center">
-            HTML · CSS · Python · PHP · SQL · Excel · Word · PowerPoint · Canva
+            HTML · CSS · Node.js · Express · PostgreSQL · Prisma · Vitest ·
+            Python · PHP · SQL
+            <br />
+            Windows · Join Domain · Excel · Word · PowerPoint · Canva
           </p>
         </section>
         <section id="about">
           {heading(4, t("About me", "เกี่ยวกับผม"))}
           <div className="grid md:grid-cols-2 items-center gap-5">
             <div>
-              <h3>{t("Developer & IT enthusiast.", "นักพัฒนาและคนรักไอที")}</h3>
+              <h3>{t("Developer & IT enthusiast.", "ศลิษฏ์นันท์ ศิริยงค์")}</h3>
               <p>
                 {t(
                   "I’m Slithnunt Siriyong, or Meen. I started coding because I wanted to know how websites worked. I also build PCs, install operating systems and troubleshoot hardware and software.",
-                  "ผมชื่อ Slithnunt Siriyong เรียกว่ามีนก็ได้ครับ ผมเริ่มเขียนโค้ดเพราะอยากรู้ว่าเว็บไซต์ทำงานอย่างไร นอกจากพัฒนาเว็บแล้ว ผมยังประกอบคอม ติดตั้งระบบปฏิบัติการ และแก้ปัญหาฮาร์ดแวร์และซอฟต์แวร์ด้วยครับ",
+                  "ผมชื่อศลิษฏ์นันท์ ศิริยงค์ เรียกว่ามีนก็ได้ครับ ผมเริ่มเขียนโค้ดเพราะอยากรู้ว่าเว็บไซต์ทำงานอย่างไร นอกจากพัฒนาเว็บแล้ว ผมยังประกอบคอม ติดตั้งระบบปฏิบัติการ และแก้ปัญหาฮาร์ดแวร์และซอฟต์แวร์ด้วยครับ",
                 )}
               </p>
             </div>
@@ -336,18 +311,65 @@ function App() {
               alt=""
             />
           </div>
+          <div className="experience">
+            <small>
+              {t(
+                "IT / ITS Internship · 18 May 2026 – 29 Jan 2027",
+                "ฝึกงานแผนก IT / ITS · 18 พ.ค. 2569 – 29 ม.ค. 2570",
+              )}
+            </small>
+            <h4>KOBELCO Construction Machinery Southeast Asia Co., Ltd.</h4>
+            <div>
+              {[
+                [
+                  t("Software development", "พัฒนาระบบ"),
+                  t(
+                    "I built and tested the CNC dashboard independently and presented it at Kaizen. I also extended the team’s RFID tools for the reader, handheld and web.",
+                    "ผมออกแบบ เขียน และทดสอบแดชบอร์ด CNC คนเดียว พร้อมนำเสนอในกิจกรรม Kaizen และร่วมพัฒนาต่อยอดระบบ RFID ทั้งเครื่องอ่าน แอปบนเครื่องพกพา และเว็บ",
+                  ),
+                ],
+                [
+                  t("IT support", "สนับสนุนผู้ใช้งาน"),
+                  t(
+                    "I installed Windows and applications, joined laptops to the domain and handed them over to staff. I also diagnosed printer issues and replaced RAM.",
+                    "ผมเตรียมเครื่องให้พนักงาน ตั้งแต่ลง Windows และโปรแกรม เชื่อมเครื่องเข้าโดเมน ไปจนถึงส่งมอบเครื่อง รวมถึงแก้ปัญหาเครื่องพิมพ์และเปลี่ยน RAM",
+                  ),
+                ],
+                [
+                  t("CSR & Compliance Day", "กิจกรรม CSR และ Compliance Day"),
+                  t(
+                    "I helped plan student activities and run the booth. For Compliance Day I assembled and tested the Game Box and showed staff how to play.",
+                    "ผมช่วยวางแผนเกมและดูแลบูธให้นักเรียนในงาน CSR ส่วนงาน Compliance Day ผมประกอบและทดสอบ Game Box พร้อมสาธิตวิธีเล่นให้พนักงาน",
+                  ),
+                ],
+              ].map(([label, body]) => (
+                <div key={label}>
+                  <strong>{label}</strong>
+                  <p>{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
         <section id="competitions">
           {heading(5, t("Education & awards", "การศึกษาและรางวัล"))}
           <p>
             {t(
-              "Higher Vocational Certificate program in Business Computer · IRPC Technological College",
-              "ปวส. คอมพิวเตอร์ธุรกิจ · วิทยาลัยเทคโนโลยีไออาร์พีซี",
+              "Higher Vocational Certificate · Digital Business Technology (dual program) · IRPC Technological College",
+              "ปวส. เทคโนโลยีธุรกิจดิจิทัล (ทวิภาคี) · วิทยาลัยเทคโนโลยีไออาร์พีซี",
+            )}
+          </p>
+          <p className="mt-3">
+            {t(
+              "Vocational Certificate · Electrical Power · Taksin Rayong Vocational College",
+              "ปวช. ไฟฟ้ากำลัง · วิทยาลัยอาชีวศึกษาตากสินระยอง",
             )}
           </p>
           <div className="grid sm:grid-cols-2 gap-5 mt-6">
             {["Mexn", "Meen"].map((name, i) => (
               <a
+                target="_blank"
+                rel="noopener noreferrer"
                 key={name}
                 className="award"
                 href={fb + "p/" + ["1NsLqiSCnQ", "17xB7jKQA1"][i] + "/"}
@@ -360,16 +382,19 @@ function App() {
                 <strong>
                   {i
                     ? t(
-                        "3rd of 12 teams · Central & Eastern regions",
-                        "อันดับ 3 จาก 12 ทีม · ภาคกลางและตะวันออก",
+                        "3rd place · Regional team competition",
+                        "รองชนะเลิศอันดับ 2 · ระดับภาค",
                       )
-                    : t("1st place · Rayong", "ชนะเลิศ · จังหวัดระยอง")}{" "}
+                    : t(
+                        "1st place · Rayong",
+                        "ชนะเลิศเหรียญทอง · จังหวัดระยอง",
+                      )}{" "}
                   ↗
                 </strong>
                 <p>
                   {t(
-                    "Digital Business Innovation · Gold standard",
-                    "การพัฒนานวัตกรรมเทคโนโลยีธุรกิจดิจิทัล · ระดับเหรียญทอง",
+                    "Digital Business Innovation · Team competition 2025",
+                    "การพัฒนานวัตกรรมเทคโนโลยีธุรกิจดิจิทัล · ประเภททีม ปีการศึกษา 2568",
                   )}
                 </p>
               </a>
@@ -382,18 +407,32 @@ function App() {
             <em>{t("Let’s connect.", "มาคุยกันครับ")}</em>
           </h3>
           <div className="actions">
-            <a href={git}>
+            <a target="_blank" rel="noopener noreferrer" href={git}>
               GitHub <ArrowUpRight />
             </a>
-            <a download href="./assets/v2/Meen.pdf">
-              {t("Résumé", "เรซูเม่")} <Download />
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href={th ? "./assets/v2/Meen-TH.pdf" : "./assets/v2/Meen.pdf"}
+            >
+              {t("Résumé", "เรซูเม่")} <ArrowUpRight />
             </a>
           </div>
           <div className="flex gap-6 mt-6">
-            <a href="https://www.facebook.com/profile.php?id=61580646897416">
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.facebook.com/profile.php?id=61580646897416"
+            >
               Facebook ↗
             </a>
-            <a href="https://www.instagram.com/slithnunt/">Instagram ↗</a>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.instagram.com/slithnunt/"
+            >
+              Instagram ↗
+            </a>
           </div>
         </section>
         <footer className="flex justify-between items-center">
@@ -406,6 +445,7 @@ function App() {
       </main>
       <dialog
         ref={modal}
+        className={active === 0 ? "caseStudy" : ""}
         aria-labelledby="title"
         onClick={(e) => {
           if (e.target === modal.current) modal.current.close();
@@ -413,7 +453,7 @@ function App() {
       >
         <article>
           <button
-            className="float-right"
+            className="closeCase"
             aria-label={t("Close", "ปิด")}
             onClick={() => modal.current?.close()}
           >
@@ -427,7 +467,19 @@ function App() {
               <p className="mt-4 text-sm">
                 React · TypeScript · Recharts · Express · PostgreSQL · Prisma
               </p>
-              {chart}
+              <p className="my-4">
+                {t(
+                  "Choose a serial number to check its reading, then switch views to see how an outlier appears in the inspection summary. All data below is simulated.",
+                  "เลือกหมายเลขชิ้นงานเพื่อดูค่าที่วัดได้ แล้วสลับมุมมองเพื่อดูว่าชิ้นที่เกินเกณฑ์ปรากฏในผลสรุปอย่างไร ตัวเลขทั้งหมดเป็นข้อมูลจำลอง",
+                )}
+              </p>
+              <Inspection th={th} />
+              <p className="mt-4">
+                {t(
+                  "I also implemented role-based access, scheduled inspection data sync and a log for reviewing sync history.",
+                  "ผมพัฒนาระบบแบ่งสิทธิ์ผู้ดูแลและผู้ชม ตั้งเวลาซิงค์ข้อมูลผลตรวจ และทำหน้าประวัติให้ตรวจสอบการซิงค์ย้อนหลังได้",
+                )}
+              </p>
               <div className="mt-5 text-base">
                 <strong>
                   {t(
@@ -444,14 +496,28 @@ function App() {
           )}
           <div className="actions">
             {p.demo && (
-              <a href={p.demo}>
+              <a target="_blank" rel="noopener noreferrer" href={p.demo}>
                 {active === 0 ? t("Live demo", "ลองเดโม") : t("Play", "เล่นเกม")}{" "}
                 ↗
               </a>
             )}
-            {p.repo && <a href={git + "/" + p.repo}>GitHub ↗</a>}
+            {p.repo && (
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={git + "/" + p.repo}
+              >
+                GitHub ↗
+              </a>
+            )}
             {p.video && (
-              <a href={fb + "v/" + p.video + "/"}>{t("Video", "วิดีโอ")} ↗</a>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={fb + "v/" + p.video + "/"}
+              >
+                {t("Video", "วิดีโอ")} ↗
+              </a>
             )}
           </div>
         </article>

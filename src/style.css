@@ -260,37 +260,6 @@ dialog {
   object-fit: cover;
   mask-image: linear-gradient(transparent, black 22%);
 }
-.chart {
-  border: 1px solid #393745;
-  background: #11111b;
-  color: #dddbe9;
-  border-radius: 12px;
-  padding: 1.8%;
-  font-size: clamp(10px, 0.83vw, 14px);
-  width: 100%;
-}
-.chart b {
-  font-family: monospace;
-  color: #cfbfff;
-  background: #27223c;
-  border-radius: 5px;
-  padding: 3px 8px;
-}
-.chart .grid div {
-  border: 1px solid #2b2938;
-  border-radius: 6px;
-  padding: 6%;
-  background: linear-gradient(120deg, #15151d, #21212e);
-}
-.chart strong {
-  display: block;
-  font-size: 1.55em;
-  color: white;
-}
-.chart svg {
-  background: linear-gradient(#ffffff0c 1px, transparent 1px) 0 0/100% 25%;
-  margin-top: 2%;
-}
 h3 {
   font-size: clamp(36px, 4.6vw, 66px);
   max-width: 14em;
@@ -340,12 +309,6 @@ article {
 article h3 {
   font-size: 2em;
   margin: 0.55em 0;
-}
-article .chart {
-  margin-top: 1.2em;
-}
-html:has(dialog[open]) {
-  overflow: hidden;
 }
 :lang(th) h1,
 :lang(th) h3 {
@@ -489,7 +452,7 @@ html:has(dialog[open]) {
     }
   }
   @supports (animation-timeline: view()) {
-    section {
+    section:not(:has(dialog)) {
       animation: enter linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 24%;
@@ -625,4 +588,100 @@ button.card.item1 {
 }
 #design h4 {
   text-wrap: balance;
+}
+html {
+  scrollbar-gutter: stable;
+}
+html.locked,
+html.locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scroll-behavior: auto;
+}
+dialog {
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+dialog.caseStudy {
+  width: min(94%, 860px);
+}
+dialog article {
+  padding: clamp(16px, 4vw, 32px);
+}
+.closeCase {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  float: right;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+dialog article h3 {
+  font-size: clamp(25px, 4vw, 39px);
+}
+.experience {
+  margin-top: 2em;
+  padding: clamp(18px, 2.4vw, 38px);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 16px;
+}
+.experience h4 {
+  font-size: 1.35em;
+  font-weight: 700;
+  margin: 0.4em 0 1em;
+}
+.experience > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5em;
+  font-size: 0.94em;
+}
+.experience p {
+  margin-top: 0.5em;
+}
+:lang(th) .eyebrow {
+  font-family: Thai, sans-serif;
+  letter-spacing: 0.045em;
+}
+:lang(th) h1 {
+  font-size: min(5.05vw, 79px);
+  line-height: 1.36;
+  letter-spacing: -0.035em;
+}
+:lang(th) .hero p {
+  line-height: 1.55;
+}
+:lang(th) h2,
+:lang(th) h3,
+:lang(th) .card span {
+  letter-spacing: 0;
+}
+@media (max-width: 760px) {
+  :lang(th) h1 {
+    font-size: 9.6vw;
+  }
+  .experience > div {
+    grid-template-columns: 1fr;
+  }
+  .item0 span {
+    font-size: 4.4vw;
+  }
+  .hero p {
+    max-width: 100%;
+  }
+}
+dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  overscroll-behavior: contain;
+}
+.card.item0 > span {
+  font-size: clamp(15px, 1.85vw, 28px);
+}
+html {
+  overflow-anchor: none;
 }
