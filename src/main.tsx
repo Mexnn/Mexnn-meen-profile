@@ -410,13 +410,6 @@ function App() {
             <a target="_blank" rel="noopener noreferrer" href={git}>
               GitHub <ArrowUpRight />
             </a>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href={th ? "./assets/v2/Meen-TH.pdf" : "./assets/v2/Meen.pdf"}
-            >
-              {t("Résumé", "เรซูเม่")} <ArrowUpRight />
-            </a>
           </div>
           <div className="flex gap-6 mt-6">
             <a
