@@ -1,3 +1,4 @@
+import { Design } from "./Design";
 import { useState, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -54,12 +55,14 @@ function App() {
   }, []);
   const projects = [
     {
-      title: "CNC Inspection Dashboard",
+      title: "CNC Inspection Trend Dashboard",
       body: t(
-        "Compare inspection counts, pass rates and cycle times at a glance. The chart and all measurements in this preview are simulated.",
-        "ดูจำนวนชิ้นงาน อัตราผ่าน และเวลาต่อรอบในหน้าเดียว กราฟและค่าที่แสดงทั้งหมดเป็นข้อมูลจำลอง",
+        "I built this full-stack application independently during my internship and presented it at the factory’s Kaizen event. Inspectors can filter check sheets, compare measurements with MIN/MAX limits and trace defects to individual serial numbers.",
+        "ผมพัฒนาระบบนี้คนเดียวทั้งฝั่งเว็บและเซิร์ฟเวอร์ระหว่างฝึกงาน และนำเสนอในกิจกรรม Kaizen ของโรงงาน ผู้ตรวจเลือกข้อมูลจากใบตรวจสอบ เปรียบเทียบค่ากับเกณฑ์ MIN/MAX และย้อนดูปัญหารายหมายเลขเครื่องได้",
       ),
-      tag: t("Dashboard concept", "แนวคิดแดชบอร์ด"),
+      tag: t("Solo developer · Internship", "พัฒนาคนเดียว · โปรเจกต์ฝึกงาน"),
+      repo: "cnc-inspection-trend-dashboard",
+      demo: "https://cnc-inspection-portfolio-demo.vercel.app/",
     },
     {
       title: "Personal Portfolio",
@@ -126,6 +129,7 @@ function App() {
   const p = projects[active];
   const nav = {
     projects: t("Work", "ผลงาน"),
+    design: t("Design", "งานออกแบบ"),
     skills: t("Skills", "ทักษะ"),
     about: t("About", "เกี่ยวกับ"),
     competitions: t("Awards", "รางวัล"),
@@ -280,8 +284,12 @@ function App() {
             ))}
           </div>
         </section>
+        <section id="design">
+          {heading(2, nav.design)}
+          <Design t={t} />
+        </section>
         <section id="skills">
-          {heading(2, nav.skills)}
+          {heading(3, nav.skills)}
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-y-6 my-9">
             {[
               siTypescript,
@@ -308,7 +316,7 @@ function App() {
           </p>
         </section>
         <section id="about">
-          {heading(3, t("About me", "เกี่ยวกับผม"))}
+          {heading(4, t("About me", "เกี่ยวกับผม"))}
           <div className="grid md:grid-cols-2 items-center gap-5">
             <div>
               <h3>{t("Developer & IT enthusiast.", "นักพัฒนาและคนรักไอที")}</h3>
@@ -330,7 +338,7 @@ function App() {
           </div>
         </section>
         <section id="competitions">
-          {heading(4, t("Education & awards", "การศึกษาและรางวัล"))}
+          {heading(5, t("Education & awards", "การศึกษาและรางวัล"))}
           <p>
             {t(
               "Higher Vocational Certificate program in Business Computer · IRPC Technological College",
@@ -369,7 +377,7 @@ function App() {
           </div>
         </section>
         <section id="contact">
-          {heading(5, nav.contact)}
+          {heading(6, nav.contact)}
           <h3>
             <em>{t("Let’s connect.", "มาคุยกันครับ")}</em>
           </h3>
@@ -414,9 +422,33 @@ function App() {
           <small>{p.tag}</small>
           <h3 id="title">{p.title}</h3>
           <p>{p.body}</p>
-          {active === 0 && chart}
+          {active === 0 && (
+            <>
+              <p className="mt-4 text-sm">
+                React · TypeScript · Recharts · Express · PostgreSQL · Prisma
+              </p>
+              {chart}
+              <div className="mt-5 text-base">
+                <strong>
+                  {t(
+                    "Demo only · ID / password",
+                    "เฉพาะเดโม · รหัสผู้ใช้ / รหัสผ่าน",
+                  )}
+                </strong>
+                <br />
+                Viewer <code>11111 / 11111</code>
+                <br />
+                Admin <code>00000 / 00000</code>
+              </div>
+            </>
+          )}
           <div className="actions">
-            {p.demo && <a href={p.demo}>{t("Play", "เล่นเกม")} ↗</a>}
+            {p.demo && (
+              <a href={p.demo}>
+                {active === 0 ? t("Live demo", "ลองเดโม") : t("Play", "เล่นเกม")}{" "}
+                ↗
+              </a>
+            )}
             {p.repo && <a href={git + "/" + p.repo}>GitHub ↗</a>}
             {p.video && (
               <a href={fb + "v/" + p.video + "/"}>{t("Video", "วิดีโอ")} ↗</a>
